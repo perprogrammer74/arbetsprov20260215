@@ -1,0 +1,17 @@
+# Ignore local database data
+data/
+docker-entrypoint-initdb.d/
+
+# Ignore Java build artifacts
+target/
+*.jar
+
+# Ignore Node.js artifacts
+node_modules/
+dist/
+
+# Ignore socket and system files
+**/*.sock
+.git
+.idea
+.vscode

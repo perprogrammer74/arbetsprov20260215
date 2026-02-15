@@ -1,0 +1,36 @@
+version: '4'
+services:
+  # 1. ADD THIS SECTION FOR YOUR APP
+  customer-service:
+    build:
+      context: .
+      dockerfile: Dockerfile # Ensure this file exists in your folder!
+
+    image: customer-service-app:latest
+    container_name: customer_app
+    ports:
+      - "8080:8080"
+    #volumes:
+      # This line maps your local files to the container
+      #- ./src/main/frontend:/app/src/main/frontend
+      #- ./src/main/frontend/dist:/app/target/classes/static
+
+    environment:
+      # Use 'mysql' (the service name below) as the host
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/customer_service
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=mysql
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.3.0
+    container_name: customer_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: mysql
+      MYSQL_DATABASE: customer_service
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+      - ./docker/mysql/V1__init.sql:/docker-entrypoint-initdb.d/V1__init.sql
